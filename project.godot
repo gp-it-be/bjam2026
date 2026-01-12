@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Data="*res://Data.gd"
+SignalBus="*res://SignalBus.gd"
 
 [display]
 
@@ -25,6 +26,13 @@ window/size/viewport_width=1500
 window/size/viewport_height=1000
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+
+[editor]
+
+movie_writer/video_quality=0.4
+movie_writer/ogv/encoding_speed=1
+movie_writer/movie_file="/Users/drareeg/priv/godot/recorded/gameplay.ogv"
+movie_writer/fps=24
 
 [input]
 
