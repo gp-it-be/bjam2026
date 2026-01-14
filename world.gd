@@ -8,6 +8,10 @@ const DISSAPEAR_EFFECT = preload("uid://dfu3n5sk8a8al")
 func _ready() -> void:
 	SignalBus.PlayerMoved.connect(makeDissapear)
 
+func doIDie(currentCoord: Vector2i) -> bool:
+	var data = get_cell_tile_data(currentCoord)
+	return data == null
+
 func makeDissapear(coord: Vector2):
 	var effect := DISSAPEAR_EFFECT.instantiate() as DissapearEffect
 	effect.position = coordToPosition(coord)
@@ -16,27 +20,34 @@ func makeDissapear(coord: Vector2):
 		)
 	add_child(effect)
 
-func whatsInFrontOf(coord: Vector2i, direction: Vector2i):
-	return doorAt(coord + direction)
+func whatsInFrontOf(coord: Vector2i, direction: Vector2i) :
+	var maybeDoor =  _doorAt(coord + direction)
+	if maybeDoor: return maybeDoor
+	if _canWalk(coord + direction):
+		return null
+	return Wall.new()
 	
 	
-func doorAt(coord:Vector2i) -> Door:
+func _doorAt(coord:Vector2i) -> Door:
 	return item_layer.doors.get(coord, null)
 	
-func canWalk(coord:Vector2i):
+func _canWalk(coord:Vector2i):
 	var destinationData = get_cell_tile_data(coord)
 	
 	if destinationData:
 		var walkable = destinationData.get_custom_data("walkable")
-		return walkable and not doorAt(coord) 
+		return walkable and not _doorAt(coord) 
 	else:
 		return true
 
-func positionToCoord(position:Vector2):
-	return local_to_map(position)
+func positionToCoord(__position:Vector2):
+	return local_to_map(__position)
 
 static func coordToPosition(coord:Vector2):
 	return coord*Data.tileSize
 
 static func coordToCenterPosition(coord:Vector2):
-	return coord*Data.tileSize + Vector2(Data.tileSize/2, Data.tileSize/2)
+	return coord*Data.tileSize + Vector2(int(Data.tileSize/2.0), int(Data.tileSize/2.0))
+
+class Wall:
+	pass

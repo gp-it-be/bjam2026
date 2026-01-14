@@ -22,6 +22,9 @@ func removeKey():
 func hasKey():
 	return keys > 0 
 
+func amountKeys():
+	return keys
+
 func _draw():
 	for i in [0,1,2]:
 		if keys > i:

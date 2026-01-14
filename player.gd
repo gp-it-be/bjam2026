@@ -7,59 +7,43 @@ var readyToMove := true
 var inventory : Inventory
 var lastMoveDirection := Vector2i.RIGHT
 
-func dataOfCurrent() -> TileData:
-	var currentCoord = world.local_to_map(position)
-	var data = world.get_cell_tile_data(currentCoord)
-	return data
 	
 func hasKey() -> bool:
 	return inventory.hasKey()
 	
 func removeKey():
 	inventory.removeKey()
-	
-func tryInteract():
-	InteractUseCase.interact(world, self)
-	#if inventory.keys > 0:
-		#world.tryOpenDoorAt(world.local_to_map(position) + lastMoveDirection)
-	
 
-func tryMove(direction: Vector2i):
-	if not readyToMove: return
-	readyToMove = false
-	var destinationCoord = world.local_to_map(position) + direction
-	if world.canWalk(destinationCoord):
-		doWalk(direction)
-	else: 
-		#TODO into usecase of wlaking
-		#if  inventory.keys > 0:
-			#world.tryOpenDoorAt(destinationCoord)
-		readyToMove = true
+func _moveTo(direction: Vector2i) -> MoveUseCase.MoveResult:
+	var result = MoveUseCase.move(world, self, direction)
+	if result == MoveUseCase.MoveResult.MOVED:
+		lastMoveDirection = direction
+	return result
+
 	
-func doWalk(direction: Vector2i):
-	lastMoveDirection = direction
+func doMove(coord: Vector2i):
+	readyToMove = false
+	var speedFactor = 1 + 0.3 * inventory.amountKeys()
 	create_tween().tween_property(
-			self, "position", position + Vector2(direction * Data.tileSize), Data.moveCooldown
+			self, "position", World.coordToCenterPosition(coord), Data.moveCooldown * speedFactor
 		).finished.connect(func():
-		SignalBus.PlayerMoved.emit(world.local_to_map(position))
-		readyToMove = true
-		)
-		
+			SignalBus.PlayerMoved.emit(world.local_to_map(position))
+			readyToMove = true
+			)
 
 func _process(_delta: float) -> void:
-	var currentCellData := dataOfCurrent()
-	if not currentCellData:
+	if world.doIDie(world.positionToCoord(position)):
 		readyToMove = false
 		print("You died")	
 	if(Input.is_action_pressed("use")):
-		tryInteract()
-	#if not readyToMove: return
+		InteractUseCase.interact(world, self)
+	if not readyToMove: return
 	if(Input.is_action_pressed("down")):
-		tryMove(Vector2i.DOWN)
+		if _moveTo(Vector2i.DOWN) == MoveUseCase.MoveResult.MOVED: return
 	if(Input.is_action_pressed("right")):
-		tryMove(Vector2i.RIGHT)
+		if _moveTo(Vector2i.RIGHT) == MoveUseCase.MoveResult.MOVED: return
 	if(Input.is_action_pressed("up")):
-		tryMove(Vector2i.UP)
+		if _moveTo(Vector2i.UP) == MoveUseCase.MoveResult.MOVED: return
 	if(Input.is_action_pressed("left")):
-		tryMove(Vector2i.LEFT)
+		if _moveTo(Vector2i.LEFT) == MoveUseCase.MoveResult.MOVED: return
 	
