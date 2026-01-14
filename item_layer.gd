@@ -1,7 +1,11 @@
 extends TileMapLayer
 
-const KEY = preload("uid://cxg4widtgixaq")
+class_name ItemLayer
 
+const KEY = preload("uid://cxg4widtgixaq")
+const DOOR = preload("uid://dilojgwhqv2ox")
+
+var doors : Dictionary[Vector2i, Door] = {}
 
 func _ready():
 	var used = get_used_cells()
@@ -15,6 +19,9 @@ func _ready():
 			"Key": 
 				instance = KEY.instantiate() as Key
 				totalKeys += 1
+			"Door":
+				instance = DOOR.instantiate() as Door
+				doors[itemCell] = instance
 		
 		instance.position = World.coordToCenterPosition(itemCell)
 		instance.coords = itemCell
@@ -24,3 +31,5 @@ func _ready():
 		
 	if(totalKeys > 3):
 		push_warning("More than 3 keys but inventory cant handle that")
+		
+	SignalBus.DoorOpened.connect(func (coord): doors.erase(coord))

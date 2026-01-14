@@ -12,17 +12,21 @@ func _ready():
 	
 func addKey():
 	keys +=1
-	print("now have ", str(keys), " keys")
 	queue_redraw()
 
+	
+func removeKey():
+	keys -=1
+	queue_redraw()
 
+func hasKey():
+	return keys > 0 
 
 func _draw():
-	print("drawing")
 	for i in [0,1,2]:
 		if keys > i:
 			drawKeyAt(markers[i].position)
 	
-func drawKeyAt(position: Vector2 ):
-	draw_texture(key_texture, position)
+func drawKeyAt(__position: Vector2 ):
+	draw_texture(key_texture, __position)
 	

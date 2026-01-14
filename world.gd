@@ -1,7 +1,7 @@
 extends TileMapLayer
 
 class_name World
-
+@onready var item_layer: ItemLayer = $ItemLayer
 
 const DISSAPEAR_EFFECT = preload("uid://dfu3n5sk8a8al")
 
@@ -16,7 +16,24 @@ func makeDissapear(coord: Vector2):
 		)
 	add_child(effect)
 
+func whatsInFrontOf(coord: Vector2i, direction: Vector2i):
+	return doorAt(coord + direction)
+	
+	
+func doorAt(coord:Vector2i) -> Door:
+	return item_layer.doors.get(coord, null)
+	
+func canWalk(coord:Vector2i):
+	var destinationData = get_cell_tile_data(coord)
+	
+	if destinationData:
+		var walkable = destinationData.get_custom_data("walkable")
+		return walkable and not doorAt(coord) 
+	else:
+		return true
 
+func positionToCoord(position:Vector2):
+	return local_to_map(position)
 
 static func coordToPosition(coord:Vector2):
 	return coord*Data.tileSize
