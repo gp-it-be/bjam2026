@@ -27,7 +27,14 @@ func whatsInFrontOf(coord: Vector2i, direction: Vector2i) :
 		return null
 	return Wall.new()
 	
-	
+func doorsAdjacantTo(coord: Vector2i) -> Array[Door]:
+	var adjacantDoors:Array[Door] = []
+	for direction in [Vector2i.DOWN, Vector2i.LEFT,Vector2i.RIGHT, Vector2i.UP ]:
+		var door = _doorAt(coord + direction)
+		if door: adjacantDoors.append(door)
+	return adjacantDoors
+
+
 func _doorAt(coord:Vector2i) -> Door:
 	return item_layer.doors.get(coord, null)
 	

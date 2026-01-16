@@ -21,9 +21,11 @@ func _ready():
 				instance = KEY.instantiate() as Key
 				totalKeys += 1
 				keys[itemCell] = instance
+				instance.tree_exited.connect(func (): keys.erase(itemCell))
 			"Door":
 				instance = DOOR.instantiate() as Door
 				doors[itemCell] = instance
+				instance.tree_exited.connect(func (): doors.erase(itemCell))
 		
 		instance.position = World.coordToCenterPosition(itemCell)
 		instance.coords = itemCell
@@ -34,4 +36,3 @@ func _ready():
 	if(totalKeys > 3):
 		push_warning("More than 3 keys but inventory cant handle that")
 		
-	SignalBus.DoorOpened.connect(func (coord): doors.erase(coord))

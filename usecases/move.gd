@@ -7,7 +7,7 @@ static func move(world: World, player:Player, direction: Vector2i) -> MoveResult
 	if inFrontOf is World.Wall:
 		return MoveResult.BLOCKED_BY_OBSTACLE
 	if inFrontOf is Door:
-		var result = OpenDoorRule.open(inFrontOf, player) 
+		var result = OpenDoorRule.open(inFrontOf, player, world) 
 		if result == OpenDoorRule.OpenResult.MISSING_KEY:
 			return MoveResult.BLOCKED_BY_DOOR
 
