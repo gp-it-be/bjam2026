@@ -7,14 +7,12 @@ var markers
 @onready var key_texture: Texture2D = preload("res://items/key/key.png")
 
 func _ready():
-	SignalBus.KeyPickedUp.connect(addKey)
 	markers = [$Slot1Marker,$Slot2Marker,$Slot3Marker]
 	
 func addKey():
 	keys +=1
 	queue_redraw()
 
-	
 func removeKey():
 	keys -=1
 	queue_redraw()

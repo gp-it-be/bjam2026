@@ -5,8 +5,6 @@ class_name World
 
 const DISSAPEAR_EFFECT = preload("uid://dfu3n5sk8a8al")
 
-func _ready() -> void:
-	SignalBus.PlayerMoved.connect(makeDissapear)
 
 func doIDie(currentCoord: Vector2i) -> bool:
 	var data = get_cell_tile_data(currentCoord)
@@ -23,6 +21,8 @@ func makeDissapear(coord: Vector2):
 func whatsInFrontOf(coord: Vector2i, direction: Vector2i) :
 	var maybeDoor =  _doorAt(coord + direction)
 	if maybeDoor: return maybeDoor
+	var maybeKey = _keyAt(coord + direction)
+	if maybeKey:return maybeKey
 	if _canWalk(coord + direction):
 		return null
 	return Wall.new()
@@ -30,6 +30,10 @@ func whatsInFrontOf(coord: Vector2i, direction: Vector2i) :
 	
 func _doorAt(coord:Vector2i) -> Door:
 	return item_layer.doors.get(coord, null)
+	
+	
+func _keyAt(coord:Vector2i) -> Key:
+	return item_layer.keys.get(coord, null)
 	
 func _canWalk(coord:Vector2i):
 	var destinationData = get_cell_tile_data(coord)

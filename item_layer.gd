@@ -6,6 +6,7 @@ const KEY = preload("uid://cxg4widtgixaq")
 const DOOR = preload("uid://dilojgwhqv2ox")
 
 var doors : Dictionary[Vector2i, Door] = {}
+var keys : Dictionary[Vector2i, Key] = {}
 
 func _ready():
 	var used = get_used_cells()
@@ -19,6 +20,7 @@ func _ready():
 			"Key": 
 				instance = KEY.instantiate() as Key
 				totalKeys += 1
+				keys[itemCell] = instance
 			"Door":
 				instance = DOOR.instantiate() as Door
 				doors[itemCell] = instance

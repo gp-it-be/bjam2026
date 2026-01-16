@@ -7,30 +7,6 @@ var readyToMove := true
 var inventory : Inventory
 var lastMoveDirection := Vector2i.RIGHT
 
-	
-func hasKey() -> bool:
-	return inventory.hasKey()
-	
-func removeKey():
-	inventory.removeKey()
-
-func _moveTo(direction: Vector2i) -> MoveUseCase.MoveResult:
-	var result = MoveUseCase.move(world, self, direction)
-	if result == MoveUseCase.MoveResult.MOVED:
-		lastMoveDirection = direction
-	return result
-
-	
-func doMove(coord: Vector2i):
-	readyToMove = false
-	var speedFactor = 1 + 0.3 * inventory.amountKeys()
-	create_tween().tween_property(
-			self, "position", World.coordToCenterPosition(coord), Data.moveCooldown * speedFactor
-		).finished.connect(func():
-			SignalBus.PlayerMoved.emit(world.local_to_map(position))
-			readyToMove = true
-			)
-
 func _process(_delta: float) -> void:
 	if world.doIDie(world.positionToCoord(position)):
 		readyToMove = false
@@ -46,4 +22,25 @@ func _process(_delta: float) -> void:
 		if _moveTo(Vector2i.UP) == MoveUseCase.MoveResult.MOVED: return
 	if(Input.is_action_pressed("left")):
 		if _moveTo(Vector2i.LEFT) == MoveUseCase.MoveResult.MOVED: return
+
+func _moveTo(direction: Vector2i) -> MoveUseCase.MoveResult:
+	var result = MoveUseCase.move(world, self, direction)
+	if result == MoveUseCase.MoveResult.MOVED:
+		lastMoveDirection = direction
+	return result
+
+func doMove(coord: Vector2i) :
+	readyToMove = false
+	var speedFactor = 1 + 0.3 * inventory.amountKeys()
+	create_tween().tween_property(
+			self, "position", World.coordToCenterPosition(coord), Data.moveCooldown * speedFactor
+		).finished.connect(func():readyToMove = true)
+
+func hasKey() -> bool:
+	return inventory.hasKey()
 	
+func removeKey():
+	inventory.removeKey()
+	
+func addKey():
+	inventory.addKey()

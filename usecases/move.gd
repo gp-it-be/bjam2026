@@ -6,16 +6,19 @@ static func move(world: World, player:Player, direction: Vector2i) -> MoveResult
 	var inFrontOf = world.whatsInFrontOf(world.positionToCoord(player.position), direction)
 	if inFrontOf is World.Wall:
 		return MoveResult.BLOCKED_BY_OBSTACLE
-		
 	if inFrontOf is Door:
 		var result = OpenDoorRule.open(inFrontOf, player) 
 		if result == OpenDoorRule.OpenResult.MISSING_KEY:
 			return MoveResult.BLOCKED_BY_DOOR
+
+	var destination = world.positionToCoord(player.position) + direction
+	player.doMove(destination)
 	
-	player.doMove(world.positionToCoord(player.position) + direction)
-
+	if inFrontOf is Key:
+		PickupKeyRule.pickup(inFrontOf, player)
+	world.makeDissapear(destination)
+	
 	return MoveResult.MOVED
-
 
 enum MoveResult{
 	MOVED,
