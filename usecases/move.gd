@@ -5,6 +5,7 @@ class_name MoveUseCase
 static func move(world: World, player:Player, direction: Vector2i) -> MoveResult:
 	var inFrontOf = world.whatsInFrontOf(world.positionToCoord(player.position), direction)
 	if inFrontOf is World.Wall:
+		print("Blocked by wall")
 		return MoveResult.BLOCKED_BY_OBSTACLE
 	if inFrontOf is Door:
 		var result = OpenDoorRule.open(inFrontOf, player, world) 

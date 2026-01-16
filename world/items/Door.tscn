@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dilojgwhqv2ox"]
+
+[ext_resource type="Texture2D" uid="uid://sgjs70egdmr2" path="res://world/items/key/key.png" id="1_cgujp"]
+[ext_resource type="Script" uid="uid://cgmchgskul1d0" path="res://world/items/door.gd" id="1_huiar"]
+
+[node name="Door" type="Node2D"]
+script = ExtResource("1_huiar")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_cgujp")

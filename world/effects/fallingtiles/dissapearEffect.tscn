@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfu3n5sk8a8al"]
+
+[ext_resource type="Script" uid="uid://b12shef5fvsg6" path="res://world/effects/fallingtiles/dissapear_effect.gd" id="1_6hp4m"]
+[ext_resource type="Texture2D" uid="uid://b77awyaigmutv" path="res://world/effects/fallingtiles/dissapear.png" id="2_eyhn1"]
+
+[node name="DissapearEffect" type="Node2D"]
+script = ExtResource("1_6hp4m")
+
+[node name="ColorRect" type="Sprite2D" parent="."]
+position = Vector2(8, 8)
+texture = ExtResource("2_eyhn1")
