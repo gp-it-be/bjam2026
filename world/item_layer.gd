@@ -16,7 +16,7 @@ func _ready():
 		var type = get_cell_tile_data(itemCell).get_custom_data("itemType")
 	
 		var instance
-		print(type)
+		print("setting up item of type ", type)
 		match type:
 			"Key": 
 				instance = KEY.instantiate() as Key

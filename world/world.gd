@@ -25,7 +25,7 @@ func whatsInFrontOf(coord: Vector2i, direction: Vector2i) :
 		return maybeDoor
 	var maybeKey = _keyAt(inFront)
 	if maybeKey: return maybeKey
-	if _canWalk(inFront):
+	if _canWalkOn(inFront):
 		return null
 	return Wall.new()
 	
@@ -44,12 +44,12 @@ func _doorAt(coord:Vector2i) -> Door:
 func _keyAt(coord:Vector2i) -> Key:
 	return item_layer.keys.get(coord, null)
 	
-func _canWalk(coord:Vector2i):
+func _canWalkOn(coord:Vector2i):
 	var destinationData = get_cell_tile_data(coord)
 	
 	if destinationData:
 		var walkable = destinationData.get_custom_data("walkable")
-		return walkable and not _doorAt(coord) 
+		return walkable
 	else:
 		return true
 
