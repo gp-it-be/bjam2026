@@ -18,6 +18,9 @@ static func move(world: World, player:Player, direction: Vector2i) -> MoveResult
 		PickupKeyRule.pickup(inFrontOf, player)
 	world.makeDissapear(destination)
 	
+	if inFrontOf is World.Finish:
+		player.win()
+	
 	return MoveResult.MOVED
 
 enum MoveResult{

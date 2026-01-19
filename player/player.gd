@@ -2,9 +2,9 @@ extends Area2D
 class_name Player
 
 signal Died
+signal ReachedFinish
 
 @onready var world: World = $"../World"
-@onready var item_layer: TileMapLayer = $"../World/ItemLayer"
 var readyToMove := true
 var inventory : Inventory
 var lastMoveDirection := Vector2i.RIGHT
@@ -17,7 +17,7 @@ func _process(_delta: float) -> void:
 		alive = false
 		Died.emit()	
 	if(Input.is_action_pressed("use")):
-		InteractUseCase.interact(world, self)
+		InteractUseCase.interact(world, self, lastMoveDirection)
 	if not readyToMove: return
 	if(Input.is_action_pressed("down")):
 		if _moveTo(Vector2i.DOWN) == MoveUseCase.MoveResult.MOVED: return
@@ -34,12 +34,17 @@ func _moveTo(direction: Vector2i) -> MoveUseCase.MoveResult:
 		lastMoveDirection = direction
 	return result
 
-func doMove(coord: Vector2i) :
+func doMove(coord: Vector2i):
 	readyToMove = false
 	var speedFactor = 1 + 0.3 * inventory.amountKeys()
 	create_tween().tween_property(
 			self, "position", World.coordToCenterPosition(coord), Data.moveCooldown * speedFactor
 		).finished.connect(func():readyToMove = true)
+		
+func win():
+	readyToMove = false
+	ReachedFinish.emit()
+	
 
 func hasKey() -> bool:
 	return inventory.hasKey()

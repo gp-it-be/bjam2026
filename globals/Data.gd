@@ -6,3 +6,6 @@ var moveCooldown = 0.1
 
 
 enum type {ONE, TWO}
+
+
+var currentLevel := 1

@@ -7,6 +7,7 @@ const DOOR = preload("uid://dilojgwhqv2ox")
 
 var doors : Dictionary[Vector2i, Door] = {}
 var keys : Dictionary[Vector2i, Key] = {}
+var finishes :Array[Vector2i]
 
 func _ready():
 	var used = get_used_cells()
@@ -28,7 +29,7 @@ func _ready():
 				doors[itemCell] = instance
 				instance.tree_exited.connect(func (): doors.erase(itemCell))
 			"Finish":
-				pass
+				finishes.append(itemCell)
 				continue
 		
 		instance.position = World.coordToCenterPosition(itemCell)
@@ -40,3 +41,6 @@ func _ready():
 	if(totalKeys > 3):
 		push_warning("More than 3 keys but inventory cant handle that")
 		
+
+func isFinish(coord: Vector2i):
+	return finishes.has(coord)

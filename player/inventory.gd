@@ -4,7 +4,7 @@ class_name Inventory
 var keys := 0
 var markers
 
-@onready var key_texture: Texture2D = preload("res://world/items/key/key.png")
+@onready var key_texture: Texture2D = preload("res://world/objects/key/key.png")
 
 func _ready():
 	markers = [$Slot1Marker,$Slot2Marker,$Slot3Marker]
